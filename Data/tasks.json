@@ -1,0 +1,114 @@
+[
+  {
+    "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+    "taskName": "Microsoft Compatibility Appraiser",
+    "displayName": "Compatibility Appraiser",
+    "category": "Telemetry",
+    "impact": "High",
+    "description": "Periodically scans installed apps & drives for Windows upgrade telemetry. Known to cause CPU/disk spikes."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+    "taskName": "ProgramDataUpdater",
+    "displayName": "Program Data Updater",
+    "category": "Telemetry",
+    "impact": "Medium",
+    "description": "Collects program telemetry information and sends it to Microsoft if opted in."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+    "taskName": "StartupAppTask",
+    "displayName": "Startup App Telemetry",
+    "category": "Telemetry",
+    "impact": "Low",
+    "description": "Scans startup entries and reports usage data to Microsoft."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+    "taskName": "Consolidator",
+    "displayName": "CEIP Consolidator",
+    "category": "Telemetry",
+    "impact": "Medium",
+    "description": "Aggregates and uploads Customer Experience Improvement Program usage data."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+    "taskName": "UsbCeip",
+    "displayName": "USB Telemetry (UsbCeip)",
+    "category": "Telemetry",
+    "impact": "Low",
+    "description": "Collects statistics about connected USB devices for Microsoft."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Autochk\\",
+    "taskName": "Proxy",
+    "displayName": "SQM Autochk Proxy",
+    "category": "Telemetry",
+    "impact": "Low",
+    "description": "Uploads SQM (Software Quality Metrics) disk check telemetry."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\DiskDiagnostic\\",
+    "taskName": "Microsoft-Windows-DiskDiagnosticDataCollector",
+    "displayName": "Disk Diagnostic Collector",
+    "category": "Diagnostics",
+    "impact": "Low",
+    "description": "Reports general disk and S.M.A.R.T. diagnostic data to Microsoft."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+    "taskName": "DmClient",
+    "displayName": "Feedback DmClient",
+    "category": "Feedback",
+    "impact": "Low",
+    "description": "Uploads user feedback prompts and diagnostic logs to Microsoft."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+    "taskName": "DmClientOnScenarioDownload",
+    "displayName": "Feedback Scenario Collector",
+    "category": "Feedback",
+    "impact": "Low",
+    "description": "Downloads feedback prompt scenarios in the background."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Windows Error Reporting\\",
+    "taskName": "QueueReporting",
+    "displayName": "Error Reporting Queue",
+    "category": "Diagnostics",
+    "impact": "Medium",
+    "description": "Processes and uploads queued Windows crash & error reports."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Maps\\",
+    "taskName": "MapsUpdateTask",
+    "displayName": "Offline Maps Updater",
+    "category": "Apps",
+    "impact": "Low",
+    "description": "Checks for updates to downloaded offline Windows Maps in the background."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Maps\\",
+    "taskName": "MapsToastTask",
+    "displayName": "Offline Maps Notifications",
+    "category": "Apps",
+    "impact": "Low",
+    "description": "Triggers toast notifications for offline Windows Maps updates."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Power Efficiency Diagnostics\\",
+    "taskName": "AnalyzeSystem",
+    "displayName": "Power Efficiency Analyzer",
+    "category": "Diagnostics",
+    "impact": "Low",
+    "description": "Runs periodic background energy efficiency reports."
+  },
+  {
+    "taskPath": "\\Microsoft\\Windows\\Location\\",
+    "taskName": "Notifications",
+    "displayName": "Location Notifications",
+    "category": "Apps",
+    "impact": "Low",
+    "description": "Shows background notifications when apps access your location."
+  }
+]

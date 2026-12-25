@@ -1,0 +1,67 @@
+[
+  {
+    "id": "fix-sfc",
+    "name": "System File Checker (SFC)",
+    "category": "Repair",
+    "description": "Scans and repairs corrupted or missing protected Windows system files.",
+    "requiresAdmin": true,
+    "command": "sfc /scannow"
+  },
+  {
+    "id": "fix-dism",
+    "name": "DISM Component Store Repair",
+    "category": "Repair",
+    "description": "Repairs the underlying Windows image used by SFC and Windows Update. May take 5–15 minutes.",
+    "requiresAdmin": true,
+    "timeoutSeconds": 1200,
+    "command": "DISM /Online /Cleanup-Image /RestoreHealth"
+  },
+  {
+    "id": "fix-network",
+    "name": "Network Stack & DNS Reset",
+    "category": "Network",
+    "description": "Flushes DNS cache and resets Winsock & TCP/IP stack (restart recommended afterwards).",
+    "requiresAdmin": true,
+    "command": "ipconfig /flushdns | Out-Null; netsh winsock reset | Out-Null; netsh int ip reset | Out-Null; Write-Output 'Done — restart recommended'; exit 0"
+  },
+  {
+    "id": "fix-wu-reset",
+    "name": "Reset Windows Update Cache",
+    "category": "Repair",
+    "description": "Stops update services, clears SoftwareDistribution cache, and restarts Windows Update.",
+    "requiresAdmin": true,
+    "command": "Stop-Service wuauserv,bits,cryptsvc -Force -ErrorAction SilentlyContinue; Remove-Item -Path 'C:\\Windows\\SoftwareDistribution\\Download\\*' -Recurse -Force -ErrorAction SilentlyContinue; Start-Service cryptsvc,bits,wuauserv -ErrorAction SilentlyContinue"
+  },
+  {
+    "id": "fix-temp-clean",
+    "name": "Clean Temp & Prefetch Files",
+    "category": "Cleanup",
+    "description": "Safely clears unused user and system temporary folders to reclaim disk space.",
+    "requiresAdmin": false,
+    "command": "Get-ChildItem -Path $env:TEMP -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue; Get-ChildItem -Path 'C:\\Windows\\Temp' -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue; exit 0"
+  },
+  {
+    "id": "fix-winget-repair",
+    "name": "Repair & Refresh Winget Sources",
+    "category": "Repair",
+    "description": "Resets and updates Windows Package Manager sources if installs fail.",
+    "requiresAdmin": true,
+    "command": "winget source reset --force; winget source update"
+  },
+  {
+    "id": "fix-ultimate-power",
+    "name": "Unlock Ultimate Performance Power Plan",
+    "category": "Performance",
+    "description": "Duplicates and activates Windows' hidden Ultimate Performance power scheme.",
+    "requiresAdmin": true,
+    "command": "$out = powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61; if ($out -match '([0-9a-fA-F-]{36})') { powercfg /setactive $Matches[1] }"
+  },
+  {
+    "id": "fix-restart-explorer",
+    "name": "Restart File Explorer",
+    "category": "UI",
+    "description": "Reloads taskbar and Explorer immediately so UI tweaks take effect without signing out.",
+    "requiresAdmin": false,
+    "command": "Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Start-Process explorer"
+  }
+]

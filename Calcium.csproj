@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Calcium</AssemblyName>
+    <RootNamespace>Calcium</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\banana.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>Calcium</Authors>
+    <Product>Calcium — Windows Refinement Utility</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\banana.ico" />
+    <Resource Include="Assets\banana.png" />
+    <None Update="Data\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

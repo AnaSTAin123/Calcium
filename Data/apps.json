@@ -1,0 +1,35 @@
+[
+  { "id": "Brave.Brave", "name": "Brave Browser", "category": "Browsers", "description": "Fast Chromium browser with built-in ad & tracker blocking." },
+  { "id": "Mozilla.Firefox", "name": "Mozilla Firefox", "category": "Browsers", "description": "Open-source privacy-focused web browser." },
+  { "id": "Google.Chrome", "name": "Google Chrome", "category": "Browsers", "description": "Popular Chromium-based web browser." },
+  { "id": "Zen-Team.Zen-Browser", "name": "Zen Browser", "category": "Browsers", "description": "Minimalist Firefox-based browser with vertical tabs." },
+
+  { "id": "Microsoft.VisualStudioCode", "name": "Visual Studio Code", "category": "Dev", "description": "Lightweight extensible code editor by Microsoft." },
+  { "id": "Git.Git", "name": "Git", "category": "Dev", "description": "Distributed version control system & Git Bash." },
+  { "id": "Microsoft.WindowsTerminal", "name": "Windows Terminal", "category": "Dev", "description": "Modern tabbed terminal for PowerShell, CMD, and WSL." },
+  { "id": "OpenJS.NodeJS.LTS", "name": "Node.js LTS", "category": "Dev", "description": "JavaScript runtime built on Chrome's V8 engine." },
+  { "id": "Python.Python.3.12", "name": "Python 3.12", "category": "Dev", "description": "Popular general-purpose programming language." },
+  { "id": "Docker.DockerDesktop", "name": "Docker Desktop", "category": "Dev", "description": "Build and run containerized applications locally." },
+
+  { "id": "7zip.7zip", "name": "7-Zip", "category": "Utilities", "description": "Fast, lightweight open-source file archiver." },
+  { "id": "Microsoft.PowerToys", "name": "Microsoft PowerToys", "category": "Utilities", "description": "FancyZones, Color Picker, Command Palette & power-user tools." },
+  { "id": "voidtools.Everything", "name": "Everything Search", "category": "Utilities", "description": "Instant filename search across NTFS drives." },
+  { "id": "AntibodySoftware.WizTree", "name": "WizTree", "category": "Utilities", "description": "Ultra-fast disk space analyzer." },
+  { "id": "Bitwarden.Bitwarden", "name": "Bitwarden", "category": "Utilities", "description": "Open-source password manager." },
+  { "id": "LocalSend.LocalSend", "name": "LocalSend", "category": "Utilities", "description": "AirDrop-like local file sharing across devices." },
+  { "id": "REALiX.HWiNFO", "name": "HWiNFO", "category": "Utilities", "description": "Detailed hardware sensors, temps, and diagnostics." },
+  { "id": "Notepad++.Notepad++", "name": "Notepad++", "category": "Utilities", "description": "Fast text and source code editor." },
+
+  { "id": "VideoLAN.VLC", "name": "VLC Media Player", "category": "Media", "description": "Plays virtually every video and audio format." },
+  { "id": "OBSProject.OBSStudio", "name": "OBS Studio", "category": "Media", "description": "Open-source screen recording and live streaming." },
+  { "id": "Spotify.Spotify", "name": "Spotify", "category": "Media", "description": "Music and podcast streaming desktop app." },
+  { "id": "ShareX.ShareX", "name": "ShareX", "category": "Media", "description": "Advanced screenshot capture, annotation, and GIF recorder." },
+
+  { "id": "Valve.Steam", "name": "Steam", "category": "Gaming", "description": "PC gaming storefront and library." },
+  { "id": "Discord.Discord", "name": "Discord", "category": "Communication", "description": "Voice, video, and community chat." },
+  { "id": "Guru3D.Afterburner", "name": "MSI Afterburner", "category": "Gaming", "description": "GPU monitoring overlay, fan curves, and tuning." },
+  { "id": "Playnite.Playnite", "name": "Playnite", "category": "Gaming", "description": "Open-source unified launcher for all PC game libraries." },
+
+  { "id": "Telegram.TelegramDesktop", "name": "Telegram Desktop", "category": "Communication", "description": "Fast, cloud-synced desktop messaging." },
+  { "id": "Signal.Signal", "name": "Signal", "category": "Communication", "description": "End-to-end encrypted private messenger." }
+]

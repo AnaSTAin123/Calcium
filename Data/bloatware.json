@@ -1,0 +1,169 @@
+[
+  {
+    "id": "app-copilot",
+    "name": "Disable Windows Copilot",
+    "description": "Turns off Windows Copilot integration via policy and hides it from the taskbar.",
+    "category": "AI & Services",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "(Get-ItemProperty -Path 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot' -Name 'TurnOffWindowsCopilot' -ErrorAction SilentlyContinue).TurnOffWindowsCopilot -eq 1",
+    "applyCommand": "New-Item -Path 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot' -Force | Out-Null; Set-ItemProperty -Path 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot' -Name 'TurnOffWindowsCopilot' -Type DWord -Value 1",
+    "revertCommand": "Remove-ItemProperty -Path 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot' -Name 'TurnOffWindowsCopilot' -ErrorAction SilentlyContinue"
+  },
+  {
+    "id": "app-recall",
+    "name": "Disable Windows Recall",
+    "description": "Disables AI snapshot analysis / Recall feature policy on supported Windows 11 builds.",
+    "category": "AI & Services",
+    "risk": "Safe",
+    "requiresAdmin": true,
+    "checkCommand": "(Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI' -Name 'DisableAIDataAnalysis' -ErrorAction SilentlyContinue).DisableAIDataAnalysis -eq 1",
+    "applyCommand": "New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI' -Name 'DisableAIDataAnalysis' -Type DWord -Value 1",
+    "revertCommand": "Remove-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI' -Name 'DisableAIDataAnalysis' -ErrorAction SilentlyContinue"
+  },
+  {
+    "id": "app-bing-news",
+    "name": "Microsoft News (BingNews)",
+    "description": "Removes the preinstalled Microsoft News app. Can be reinstalled from Microsoft Store.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'Microsoft.BingNews' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Microsoft.BingNews' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id 9WZDNCRFHVFW --source msstore --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-bing-weather",
+    "name": "Microsoft Weather",
+    "description": "Removes the preinstalled MSN Weather UWP app.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'Microsoft.BingWeather' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Microsoft.BingWeather' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id 9WZDNCRFJ3Q2 --source msstore --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-solitaire",
+    "name": "Microsoft Solitaire Collection",
+    "description": "Removes the preinstalled ad-supported Solitaire game bundle.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'Microsoft.MicrosoftSolitaireCollection' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Microsoft.MicrosoftSolitaireCollection' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id 9WZDNCRFHWD2 --source msstore --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-clipchamp",
+    "name": "Clipchamp Video Editor",
+    "description": "Removes the preinstalled Microsoft Clipchamp cloud video editor.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'Clipchamp.Clipchamp' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Clipchamp.Clipchamp' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id 9P1J8S7CCWWT --source msstore --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-feedback-hub",
+    "name": "Feedback Hub",
+    "description": "Removes the Windows Feedback Hub reporting app.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'Microsoft.WindowsFeedbackHub' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Microsoft.WindowsFeedbackHub' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id 9NBLGGH4R32N --source msstore --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-gethelp",
+    "name": "Get Help",
+    "description": "Removes the built-in Windows Get Help troubleshooting wrapper.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'Microsoft.GetHelp' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Microsoft.GetHelp' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id 9PKDZBMV1H3T --source msstore --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-xbox-overlay",
+    "name": "Xbox Game Bar Overlay",
+    "description": "Removes the Xbox Gaming Overlay app. Do not remove if you use Game Bar recording or Xbox party chat.",
+    "category": "Preinstalled Apps",
+    "risk": "Moderate",
+    "requiresAdmin": false,
+    "warning": "May affect Win+G overlay and some Xbox Live invitations.",
+    "checkCommand": "!(Get-AppxPackage -Name 'Microsoft.XboxGamingOverlay' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Microsoft.XboxGamingOverlay' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id 9NZKPSTSNW4P --source msstore --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-todo",
+    "name": "Microsoft To Do",
+    "description": "Removes the preinstalled Microsoft To Do task manager app.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'Microsoft.Todos' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Microsoft.Todos' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id 9NBLGGH5R558 --source msstore --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-cortana",
+    "name": "Cortana Legacy App",
+    "description": "Removes the deprecated Cortana UWP package.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'Microsoft.549981C3F5F10' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Microsoft.549981C3F5F10' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id 9NFFX4SZZ23L --source msstore --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-teams-personal",
+    "name": "Microsoft Teams (Personal)",
+    "description": "Removes the preinstalled consumer Microsoft Teams chat app.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'MicrosoftTeams' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'MicrosoftTeams' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id Microsoft.Teams --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-phone-link",
+    "name": "Phone Link (Your Phone)",
+    "description": "Removes the Phone Link background companion app if you don't pair your phone with Windows.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'Microsoft.YourPhone' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Microsoft.YourPhone' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id 9NMPJ99VJBWV --source msstore --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-devhome",
+    "name": "Windows Dev Home",
+    "description": "Removes the preinstalled Microsoft Dev Home dashboard app.",
+    "category": "Preinstalled Apps",
+    "risk": "Safe",
+    "requiresAdmin": false,
+    "checkCommand": "!(Get-AppxPackage -Name 'Microsoft.Windows.DevHome' -ErrorAction SilentlyContinue)",
+    "applyCommand": "Get-AppxPackage -Name 'Microsoft.Windows.DevHome' -ErrorAction SilentlyContinue | Remove-AppxPackage",
+    "revertCommand": "winget install --id Microsoft.DevHome --accept-package-agreements --accept-source-agreements"
+  },
+  {
+    "id": "app-onedrive",
+    "name": "Uninstall Microsoft OneDrive",
+    "description": "Removes OneDrive sync client and stops it from running at startup.",
+    "category": "AI & Services",
+    "risk": "Moderate",
+    "requiresAdmin": false,
+    "warning": "Make sure your local files are synced/backed up before removing OneDrive.",
+    "checkCommand": "!(Test-Path \"$env:LOCALAPPDATA\\Microsoft\\OneDrive\\OneDrive.exe\") -and !(Test-Path \"$env:ProgramFiles\\Microsoft OneDrive\\OneDrive.exe\")",
+    "applyCommand": "Stop-Process -Name OneDrive -Force -ErrorAction SilentlyContinue; winget uninstall --id Microsoft.OneDrive --silent --accept-source-agreements",
+    "revertCommand": "winget install --id Microsoft.OneDrive --silent --accept-package-agreements --accept-source-agreements"
+  }
+]
